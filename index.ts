@@ -1,16 +1,19 @@
-import { serve } from '@hono/node-server';
-import { resolve } from 'node:path';
-import { buildServer } from './server';
-import { startAutoSync } from './autosync';
-import { startBackups } from './backup';
+import ru from './ru.json';
+import kk from './kk.json';
+import type { Lang } from '../../shared/types';
 
-const root = resolve(import.meta.dirname, '..');
-const port = Number(process.env.PORT ?? 8787);
-const { app, db } = buildServer({ root });
-if (process.env.BACKUP_DIR) startBackups(db, process.env.BACKUP_DIR, Number(process.env.BACKUP_EVERY_HOURS ?? 24), Number(process.env.BACKUP_KEEP ?? 14));
-else console.log('BACKUP_DIR не задан: резервные копии базы не делаются.');
-if (process.env.AUTO_SYNC === '1') { startAutoSync(root, process.env.CATALOG_FILE ?? resolve(root, 'dist/catalog.json')); console.log('AUTO_SYNC: проверка источников раз в сутки включена'); }
-serve({ fetch: app.fetch, port, hostname: process.env.HOST ?? '0.0.0.0' }, (i) => {
-  console.log(`Первый шаг: http://localhost:${i.port}`);
-  if (!process.env.ADMIN_KEY) console.log('ADMIN_KEY не задан: /api/admin/metrics отключён (метрику можно получить командой npm run metrics).');
-});
+const dict: Record<Lang, Record<string, string>> = { ru, kk };
+
+// t('status.title', { code: 'ABCD-1234' }). Если ключа нет, показываем сам ключ (это сразу видно на экране).
+export function t(lang: Lang, key: string, params?: Record<string, string | number>): string {
+  let s = dict[lang][key] ?? dict.ru[key] ?? key;
+  if (params) for (const [k, v] of Object.entries(params)) s = s.split(`{${k}}`).join(String(v));
+  return s;
+}
+
+export function detectLang(defaultLang: Lang): Lang {
+  const nav = (navigator.language || '').toLowerCase();
+  if (nav.startsWith('kk')) return 'kk';
+  if (nav.startsWith('ru')) return 'ru';
+  return defaultLang;
+}

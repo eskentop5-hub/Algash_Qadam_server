@@ -1,0 +1,141 @@
+# ТОЛЬКО ДЛЯ АВТОТЕСТОВ. Организации вымышленные и помечены [ТЕСТ].
+# Этот каталог не используется в боевой сборке (is_demo: true там запрещён валидатором).
+- id: test-open-day-industry
+  kind: open_day
+  stage: learn
+  scope: local
+  is_demo: true
+  title: {ru: "[ТЕСТ] День открытых дверей", kk: "[ТЕСТ] Ашық есік күні"}
+  summary: {ru: "Тестовая карточка для проверки логики.", kk: "Логиканы тексеруге арналған сынақ карточка."}
+  locality: {ru: "[ТЕСТ] Населённый пункт", kk: "[ТЕСТ] Елді мекен"}
+  what_you_do: {ru: "[ТЕСТ] Что школьник делает на месте.", kk: "[ТЕСТ] Оқушы жерінде не істейді."}
+  cost: {kind: free}
+  skills: [communication]
+  org: {id: test-org-a, name: "[ТЕСТ] Организация А", type: college}
+  interests: [industry, tech]
+  grades: [10, 11]
+  languages: [ru, kk]
+  minor_safe: true
+  group_only: true
+  on_request: false
+  slots:
+    - {id: s1, start: "2026-12-20T10:00:00+05:00", end: "2026-12-20T12:00:00+05:00", capacity: 2, where: "Тестовый адрес 1"}
+    - {id: s2, start: "2026-12-23T15:00:00+05:00", end: "2026-12-23T16:00:00+05:00", capacity: 5, where: "Тестовый адрес 1"}
+  evidence:
+    level: confirmed
+    source_url: "https://example.com/test"
+    source_note: "Тестовая запись для проверки валидатора и подбора."
+    verified_at: "2026-12-12"
+    verified_by: T1
+    confirmed_on: "2026-12-12"
+    confirmed_by: T1
+  expires_at: "2026-12-23T16:00:00+05:00"
+
+- id: test-excursion-agro
+  kind: excursion
+  stage: try
+  scope: local
+  is_demo: true
+  title: {ru: "[ТЕСТ] Экскурсия на предприятие", kk: "[ТЕСТ] Кәсіпорынға экскурсия"}
+  summary: {ru: "Тестовая карточка, формат без трудового договора.", kk: "Сынақ карточка, еңбек шартынсыз формат."}
+  locality: {ru: "[ТЕСТ] Населённый пункт", kk: "[ТЕСТ] Елді мекен"}
+  what_you_do: {ru: "[ТЕСТ] Что школьник делает на месте.", kk: "[ТЕСТ] Оқушы жерінде не істейді."}
+  cost: {kind: unknown}
+  skills: [communication]
+  org: {id: test-org-b, name: "[ТЕСТ] Организация Б", type: enterprise}
+  interests: [agro, industry]
+  grades: [9, 10, 11]
+  languages: [kk]
+  minor_safe: true
+  group_only: true
+  on_request: true
+  slots: []
+  evidence:
+    level: public_source
+    source_url: "https://example.com/test2"
+    source_note: "Тестовый публичный источник, время назначает организатор."
+    verified_at: "2026-12-12"
+    verified_by: T2
+  expires_at: "2027-01-31T18:00:00+05:00"
+
+- id: test-unverified-tech
+  kind: job_shadow
+  stage: practice
+  scope: local
+  is_demo: true
+  title: {ru: "[ТЕСТ] Не проверенная возможность", kk: "[ТЕСТ] Тексерілмеген мүмкіндік"}
+  summary: {ru: "Нужна, чтобы проверить пробелы.", kk: "Олқылықтарды тексеру үшін."}
+  locality: {ru: "[ТЕСТ] Населённый пункт", kk: "[ТЕСТ] Елді мекен"}
+  what_you_do: {ru: "[ТЕСТ] Что школьник делает на месте.", kk: "[ТЕСТ] Оқушы жерінде не істейді."}
+  cost: {kind: free}
+  skills: [communication]
+  org: {id: test-org-c, name: "[ТЕСТ] Организация В", type: enterprise}
+  interests: [tech]
+  grades: [11]
+  languages: [ru]
+  minor_safe: true
+  group_only: false
+  on_request: true
+  slots: []
+  evidence:
+    level: unverified
+    source_url: "https://example.com/test3"
+    source_note: "Слух из чата, не проверено организацией."
+    verified_at: "2026-12-12"
+    verified_by: T3
+  expires_at: "2027-01-31T18:00:00+05:00"
+
+- id: test-expired
+  kind: excursion
+  stage: try
+  scope: local
+  is_demo: true
+  title: {ru: "[ТЕСТ] Просроченная", kk: "[ТЕСТ] Мерзімі өткен"}
+  summary: {ru: "Срок истёк.", kk: "Мерзімі өтті."}
+  locality: {ru: "[ТЕСТ] Населённый пункт", kk: "[ТЕСТ] Елді мекен"}
+  what_you_do: {ru: "[ТЕСТ] Что школьник делает на месте.", kk: "[ТЕСТ] Оқушы жерінде не істейді."}
+  cost: {kind: unknown}
+  skills: [communication]
+  org: {id: test-org-a, name: "[ТЕСТ] Организация А", type: college}
+  interests: [energy]
+  grades: [10]
+  languages: [ru, kk]
+  minor_safe: true
+  group_only: true
+  on_request: false
+  slots:
+    - {id: old, start: "2026-11-01T10:00:00+05:00", end: "2026-11-01T12:00:00+05:00", capacity: 5, where: "Тестовый адрес"}
+  evidence:
+    level: public_source
+    source_url: "https://example.com/test4"
+    source_note: "Тестовая просроченная запись."
+    verified_at: "2026-10-20"
+    verified_by: T1
+  expires_at: "2026-11-01T12:00:00+05:00"
+
+- id: test-away-university
+  kind: open_day
+  stage: learn
+  scope: out_of_region
+  is_demo: true
+  title: {ru: "[ТЕСТ] Программа вне региона", kk: "[ТЕСТ] Өңірден тыс бағдарлама"}
+  summary: {ru: "Для проверки сравнения дома и вне региона.", kk: "Үй мен өңірден тыс салыстыруды тексеру."}
+  locality: {ru: "[ТЕСТ] Населённый пункт", kk: "[ТЕСТ] Елді мекен"}
+  what_you_do: {ru: "[ТЕСТ] Что школьник делает на месте.", kk: "[ТЕСТ] Оқушы жерінде не істейді."}
+  cost: {kind: free}
+  skills: [communication]
+  org: {id: test-org-d, name: "[ТЕСТ] Вуз Г", type: college}
+  interests: [industry]
+  grades: [11]
+  languages: [ru, kk]
+  minor_safe: true
+  group_only: true
+  on_request: true
+  slots: []
+  evidence:
+    level: public_source
+    source_url: "https://example.com/test5"
+    source_note: "Тестовый внешний источник."
+    verified_at: "2026-12-12"
+    verified_by: T4
+  expires_at: "2027-03-01T18:00:00+05:00"

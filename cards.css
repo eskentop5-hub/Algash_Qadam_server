@@ -1,0 +1,51 @@
+/* Общее для главной и /app: метки проверки, карточка возможности, полосы «в цифрах». */
+.chip, .badge { display: inline-block; padding: 3px 10px; border-radius: 8px; font-size: .88rem; font-weight: 600; border: 1.5px solid; }
+.ev-confirmed { background: var(--ok-bg); color: #065F46; border-color: #065F46; }
+.ev-public_source { background: var(--info-bg); color: #1E40AF; border-color: #1E40AF; }
+.ev-unverified { background: #ECECEC; color: #374151; border-color: #6B7280; border-style: dashed; }
+/* Карточка возможности: обложка (или настоящее фото с источником), организация, что делать, факты, одна кнопка. */
+.card.opp { padding: 0; overflow: hidden; }
+.opp-body { padding: 14px 16px 16px; }
+.opp-org { margin: 0 0 2px; font-size: .88rem; font-weight: 600; color: var(--muted); }
+.opp-what { margin: .3rem 0 .6rem; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0 0 .6rem; font-size: .92rem; }
+.facts dt { margin: 0; font-weight: 600; color: var(--muted); }
+.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 440px) { .facts { grid-template-columns: 1fr; } .facts dt { margin-top: 4px; } }
+.cover { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; min-height: 64px; padding: 10px 16px; color: #fff; background: #3730A3; }
+.cover-kind { font-size: .8rem; font-weight: 600; opacity: .9; }
+.cover-cat { font-size: 1rem; font-weight: 700; text-align: right; }
+.cover-tech { background: #3730A3; } .cover-industry { background: #44403C; } .cover-agro { background: #3F6212; }
+.cover-energy { background: #92400E; } .cover-medicine { background: #9F1239; } .cover-education { background: #155E75; }
+.cover-creative { background: #6B21A8; } .cover-public { background: #1E3A8A; }
+article > .cover { border-radius: 16px; margin-top: 8px; }
+.photo { margin: 0; } .photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #E7E2D6; }
+.photo figcaption { padding: 4px 16px 0; }
+.card.is-pending { border-style: dashed; border-color: #9CA3AF; }
+.ev-pending { background: #F3F4F6; color: #374151; border-color: #6B7280; border-style: dashed; }
+.flag { background: var(--warn-bg); color: var(--warn); padding: 6px 10px; border-radius: 8px; }
+.pending-block { margin-top: 2rem; }
+
+/* «Возможности в цифрах»: горизонтальные полосы, подписи числами, таблица под ними. */
+.stats-total { font-size: 1.05rem; }
+.chart { margin: 1.5rem 0; }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: .4rem 0 .6rem; font-size: .9rem; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend-sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.bars { display: grid; gap: 10px; }
+.bars-row { display: grid; grid-template-columns: minmax(84px, 34%) 1fr 2.2em; align-items: center; gap: 10px; font-size: .92rem; }
+.bars-label { overflow-wrap: anywhere; }
+.bars-track { display: flex; gap: 2px; height: 14px; }
+.bars-seg { height: 100%; border-radius: 4px; min-width: 6px; }
+.bars-n { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.ev-confirmed.bars-seg, .ev-confirmed.legend-sw { background: #312E81; border: 0; }
+.ev-public_source.bars-seg, .ev-public_source.legend-sw { background: #6366F1; border: 0; }
+.ev-pending.bars-seg, .ev-pending.legend-sw { background: repeating-linear-gradient(135deg, #C7D2FE 0 4px, #EEF0FF 4px 7px); border: 1px solid #6366F1; }
+.sc-local { background: #312E81; } .sc-out { background: repeating-linear-gradient(135deg, #A5B4FC 0 4px, #EEF0FF 4px 7px); border: 1px solid #6366F1; }
+.stats-table { width: 100%; border-collapse: collapse; margin-top: .8rem; font-size: .9rem; }
+.stats-table th, .stats-table td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; }
+.stats-table td { font-variant-numeric: tabular-nums; }
+.stats-meta { margin-top: 2rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin: 14px 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--muted); } .small { font-size: .85rem; }

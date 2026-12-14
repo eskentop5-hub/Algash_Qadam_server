@@ -1,0 +1,46 @@
+/* Общие токены и кнопки для главной (/) и рабочей части (/app).
+   Палитра: тёплый белый фон, графитовый текст, глубокий индиго для главных действий, мятный только как акцент. */
+:root {
+  --bg: #FBF8F2; --ink: #23262D; --muted: #555B66; --line: #E2DCCF; --card: #FFFFFF;
+  --primary: #3730A3; --primary-hover: #2E2785; --primary-press: #26206B; --primary-ink: #FFFFFF;
+  --mint: #5EEAD4; --mint-deep: #0F766E; --dark: #0F1020; --dark-soft: #B8BCDB;
+  --warn: #8A4B08; --warn-bg: #FFF1D6; --bad: #9B1C1C; --bad-bg: #FDE8E8;
+  --ok: #065F46; --ok-bg: #DDF3EA; --info-bg: #E9EBFA; --blue: #3730A3;
+  --font: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { font: 17px/1.55 var(--font); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; box-shadow: 0 0 0 6px #fff; border-radius: 10px; }
+.on-dark :focus-visible { outline-color: var(--mint); box-shadow: 0 0 0 6px var(--dark); }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip:focus { position: static; display: block; padding: 8px; background: #fff; }
+
+/* Кнопки: наведение, нажатие, фокус, загрузка (aria-busy), успех (.is-success), ошибка (.is-error).
+   На телефоне минимум 48 px по высоте, на узком экране главные кнопки на всю ширину. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px;
+  border: 2px solid var(--primary); border-radius: 12px; background: transparent; color: var(--primary); font: inherit; font-weight: 600;
+  text-decoration: none; cursor: pointer; margin: 2px 8px 2px 0; transition: background-color .15s, color .15s, transform .08s, border-color .15s; }
+.btn:hover { background: var(--info-bg); }
+.btn:active { transform: translateY(1px); background: #D9DCF5; }
+.btn-primary { background: var(--primary); color: var(--primary-ink); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-primary:active { background: var(--primary-press); }
+.btn-ghost { border-color: var(--line); color: var(--ink); background: var(--card); }
+.btn-ghost:hover { border-color: var(--primary); background: var(--card); }
+.btn-danger { border-color: var(--bad); color: var(--bad); }
+.btn-danger:hover { background: var(--bad-bg); }
+.btn[disabled] { opacity: .55; cursor: default; transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+.btn[aria-busy="true"]::before { content: ""; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+.btn.is-success, .btn.is-success:hover { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); opacity: 1; }
+.btn.is-error, .btn.is-error:hover { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.on-dark .btn { border-color: #fff; color: #fff; }
+.on-dark .btn:hover { background: #ffffff1f; }
+.on-dark .btn-primary { background: #fff; color: #1E1B6B; }
+.on-dark .btn-primary:hover { background: #E6E8FF; }
+.on-dark .btn-primary:active { background: #CDD1FF; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 520px) { .btn-block-sm { display: flex; width: 100%; margin-right: 0; } .btn { min-height: 52px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
