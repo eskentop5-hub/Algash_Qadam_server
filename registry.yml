@@ -1,0 +1,98 @@
+# Реестр открытых источников для места из config/place.json (сейчас Кызылорда, место командой НЕ подтверждено: TODO_TEAM).
+# Составлен 2026-12-12 по результатам поиска в интернете. Ни у одного источника не найдено RSS, API или открытой выгрузки
+# с возможностями для школьников. Поэтому автоматизация здесь только одна: page_watch — раз в period_hours проверить,
+# что официальная страница доступна и не изменилась. Изменение НЕ подтверждает запись: команда перепроверяет руками.
+#
+# Перед первым npm run sync команда проверяет: условия сайта, robots.txt (скрипт тоже проверяет сам), что период не слишком частый.
+# Поля: см. shared/sources.ts. Новый источник добавляйте по одному.
+sources:
+  - id: korkyt-ai-institute
+    name: "Институт искусственного интеллекта, страница на сайте университета"
+    owner: "НАО «Кызылординский университет имени Коркыт Ата»"
+    url: https://korkyt.edu.kz/en/departments/26
+    method: page_watch
+    data_type: "описание программ, двудипломная программа с SeoulTech, часы приёмной комиссии"
+    kind: official
+    period_hours: 168
+    license_note: "Условия повторного использования текстов и фото на сайте не нашли. Храним только ссылку и пересказ своими словами, фото не берём."
+    enabled: true
+  - id: korkyt-news
+    name: "Новости университета Коркыт Ата"
+    owner: "НАО «Кызылординский университет имени Коркыт Ата»"
+    url: https://korkyt.edu.kz/en/category/1
+    method: page_watch
+    data_type: "новости (олимпиады, приём, консультации для абитуриентов)"
+    kind: official
+    period_hours: 72
+    license_note: "RSS-ленты на странице нет. Изменение страницы значит «появились новости, посмотрите руками», а не новую возможность."
+    enabled: true
+  - id: govkz-syr-zhuldyzdary
+    name: "Новость об открытии академии «Сыр жұлдыздары»"
+    owner: "Управление общественного развития Кызылординской области (gov.kz)"
+    url: https://www.gov.kz/memleket/entities/kyzylorda-sayasat/press/news/details/991760?lang=kk
+    method: page_watch
+    data_type: "новость (направления кружков, вместимость)"
+    kind: official
+    period_hours: 168
+    license_note: "Официальная новость госоргана. Храним ссылку и пересказ. gov.kz может отдавать страницу через JavaScript; если хеш скачет без изменений, переведите в manual."
+    enabled: true
+  - id: kz24-dvorets-shkolnikov
+    name: "Репортаж об открытии Дворца школьников в Кызылорде"
+    owner: "телеканал 24KZ (СМИ)"
+    url: https://24.kz/ru/news/social/673411-sovremennyj-dvorets-shkolnikov-postroili-v-kyzylorde
+    method: page_watch
+    data_type: "новость СМИ (кружки и секции)"
+    kind: media
+    period_hours: 336
+    license_note: "Публикация СМИ, не официальный источник организации. Нужна проверка у самого Дворца школьников."
+    enabled: true
+  - id: inform-museum
+    name: "Новость о новом здании областного историко-краеведческого музея"
+    owner: "агентство Kazinform (СМИ)"
+    url: https://www.inform.kz/ru/prezident-osmotrel-noviy-istoriko-kraevedcheskiy-muzey-kizilordinskoy-oblasti-8420c0
+    method: page_watch
+    data_type: "новость СМИ (залы музея)"
+    kind: media
+    period_hours: 336
+    license_note: "Публикация СМИ. Официальная страница музея не найдена: TODO_TEAM."
+    enabled: true
+  - id: govkz-kyzylorda-bilim
+    name: "Управление образования Кызылординской области, пресс-центр"
+    owner: "Управление образования Кызылординской области (gov.kz)"
+    url: https://www.gov.kz/memleket/entities/kyzylorda-bilim?lang=ru
+    method: manual
+    data_type: "новости образования, олимпиады"
+    kind: official
+    period_hours: 168
+    license_note: "RSS или API для новостей не нашли. Проверяет команда."
+    enabled: false
+  - id: data-egov-kz
+    name: "Портал открытых данных data.egov.kz"
+    owner: "Министерство цифрового развития РК"
+    url: https://data.egov.kz
+    method: manual
+    data_type: "открытые наборы данных (возможно, список организаций доп. образования)"
+    kind: official
+    period_hours: 720
+    license_note: "API есть, но нужен ключ, а нужный набор для Кызылординской области мы не нашли и не проверили. Не подключено."
+    enabled: false
+  - id: stat-wages
+    name: "Публикации «Заработная плата и условия труда»"
+    owner: "Бюро национальной статистики АСПиР РК"
+    url: https://stat.gov.kz/ru/industries/labor-and-income/stat-wags/publications/
+    method: page_watch
+    data_type: "квартальные публикации о зарплатах (data/stats/kz.json: wage_region, wage_national, wage_sector)"
+    kind: official
+    period_hours: 168
+    license_note: "Официальная статистика. Изменение страницы значит «вышла новая публикация»: обновите числа в data/stats/kz.json руками."
+    enabled: true
+  - id: stat-migration
+    name: "Публикации «Миграция населения»"
+    owner: "Бюро национальной статистики АСПиР РК"
+    url: https://stat.gov.kz/ru/industries/social-statistics/demography/publications/
+    method: page_watch
+    data_type: "публикации о миграции (data/stats/kz.json: migration_region)"
+    kind: official
+    period_hours: 168
+    license_note: "Официальная статистика. Числа переносит команда, скрипт только замечает изменение."
+    enabled: true

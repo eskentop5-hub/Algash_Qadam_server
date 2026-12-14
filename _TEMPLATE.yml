@@ -1,0 +1,44 @@
+# Шаблон записи. Файлы, имя которых начинается с «_», сборка игнорирует.
+# Чтобы добавить РЕАЛЬНУЮ возможность: скопируйте этот файл в data/opportunities/название.yml
+# (без подчёркивания), замените значения и выполните: npm run catalog
+# Валидатор остановит сборку и подскажет, что исправить. Ничего не выдумывайте:
+# нет источника или подтверждения организации, значит записи нет.
+- id: gorod-ecology-open-day            # латиница, цифры, дефис; уникальный
+  kind: open_day                        # excursion | job_shadow | mentor_talk | open_day | task | internship
+  stage: try                            # learn (узнать и учиться) | try | practice | work
+  scope: local                          # local (в вашем месте) | out_of_region (вне региона)
+  title: {ru: "ЗАМЕНИТЕ: название", kk: "ЗАМЕНИТЕ: атауы"}
+  summary: {ru: "ЗАМЕНИТЕ: 1–2 предложения своими словами", kk: "ЗАМЕНИТЕ: 1–2 сөйлем өз сөзіңізбен"}
+  locality: {ru: "ЗАМЕНИТЕ: населённый пункт", kk: "ЗАМЕНИТЕ: елді мекен"}
+  what_you_do: {ru: "ЗАМЕНИТЕ: что школьник реально сделает (1–2 предложения)", kk: "ЗАМЕНИТЕ: оқушы нақты не істейді"}
+  cost: {kind: unknown}                 # free | paid | funded | unknown (не знаете: так и пишите), при желании note: {ru: "", kk: ""}
+  skills: [communication]               # до 3 id из shared/skills.ts
+  # contact_channel: {kind: website, value: "https://...", basis: published_by_org}   # только ОФИЦИАЛЬНЫЙ канал организации (сайт, форма, общая почта/телефон). Личные номера сотрудников без разрешения не вносить
+  # next_step: {ru: "...", kk: "..."}   # необязательно; иначе показывается стандартный шаг по формату
+  # eligibility_note: {ru: "...", kk: "..."}   # необязательно: условия участия
+  org:
+    id: gorod-ecology                   # для связи с организатором: npm run token -- gorod-ecology
+    name: "ЗАМЕНИТЕ: название организации"
+    type: gov                           # enterprise | college | gov | ngo | specialist
+  interests: [industry]                 # 1–3 из: tech industry agro energy medicine education creative public
+  grades: [10, 11]                      # 9, 10, 11
+  languages: [ru, kk]                   # на каких языках проходит
+  minor_safe: true                      # ОБЯЗАТЕЛЬНО true: формат без трудового договора
+  group_only: true                      # для mentor_talk ОБЯЗАТЕЛЬНО true (только групповой формат)
+  on_request: false                     # true: слотов нет, время назначает организатор
+  slots:
+    - id: s1
+      start: "2026-12-20T10:00:00+05:00"   # со смещением часового пояса
+      end: "2026-12-20T12:00:00+05:00"
+      capacity: 15
+      where: "ЗАМЕНИТЕ: адрес или место встречи"
+  evidence:
+    level: public_source                # confirmed | public_source | unverified
+    source_url: "https://example.kz/..."   # для public_source обязательно
+    source_note: "ЗАМЕНИТЕ: что именно сказано в источнике, СВОИМИ словами"
+    verified_at: "2026-12-12"           # когда вы проверили
+    verified_by: T1                     # код участника команды (T1..T5)
+    # Только для level: confirmed (организация лично подтвердила вам):
+    # confirmed_on: "2026-12-12"
+    # confirmed_by: T1
+  expires_at: "2026-12-20T12:00:00+05:00"   # не раньше конца последнего слота

@@ -1,0 +1,38 @@
+{
+  "name": "Алғашқы қадам · Первый шаг",
+  "short_name": "Первый шаг",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#FBF8F2",
+  "theme_color": "#3730A3",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/app",
+  "lang": "kk",
+  "description": "Ученик 7–11 класса находит местную организацию и делает один реальный шаг: экскурсия, день открытых дверей, проба профессии.",
+  "orientation": "portrait"
+}

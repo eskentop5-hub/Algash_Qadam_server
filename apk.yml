@@ -1,0 +1,71 @@
+# Сборка APK «Первый шаг» на серверах GitHub (там уже есть Android SDK) и публикация в Releases.
+# Постоянная открытая ссылка на последний APK:
+#   https://github.com/<владелец>/<репозиторий>/releases/latest/download/first-step.apk
+# Адрес живого сайта: Settings → Secrets and variables → Actions → Variables → APP_URL (например https://first-step.onrender.com)
+# или поле app_url при ручном запуске (Actions → APK → Run workflow).
+name: APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: 'Адрес живого сайта (https://...). Пусто — взять переменную APP_URL'
+        required: false
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/apk.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP_URL: ${{ inputs.app_url || vars.APP_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Проверить адрес сайта
+        run: |
+          if [ -z "$APP_URL" ]; then
+            echo "::error::Не задан адрес живого сайта. Добавьте переменную APP_URL (Settings → Secrets and variables → Actions → Variables) или укажите app_url при запуске."
+            exit 1
+          fi
+          case "$APP_URL" in https://*) ;; *) echo "::error::Адрес должен начинаться с https://"; exit 1 ;; esac
+          echo "Сайт: $APP_URL"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Собрать APK
+        run: gradle -p android assembleRelease -PappUrl="$APP_URL" -PappVersionCode="${{ github.run_number }}" --no-daemon
+
+      - name: Переименовать
+        run: cp android/app/build/outputs/apk/release/app-release.apk first-step.apk && ls -la first-step.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first-step-apk
+          path: first-step.apk
+
+      - name: Опубликовать в Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: APK ${{ github.run_number }}
+          make_latest: true
+          files: first-step.apk
+          body: |
+            APK «Алғашқы қадам / Первый шаг». Открывает сайт ${{ env.APP_URL }}.
+            Установка: скачать first-step.apk на Android → открыть → разрешить установку из этого источника.
+            Разрешения: только интернет. Подписан ключом сборщика (для хакатона, не для Google Play).

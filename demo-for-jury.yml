@@ -1,0 +1,66 @@
+# ДЕМО ДЛЯ ЖЮРИ. Организация вымышленная и помечена [ТЕСТ]: правила кейса требуют, чтобы демо шло на тестовых данных.
+# Попадает в каталог ТОЛЬКО при сборке с DEMO_MODE=1 (npm run build:demo). Организатор входит по публичной
+# тестовой ссылке /app#/org/<DEMO_ORG_TOKEN>, которая даёт доступ только к заявкам этой тестовой организации.
+- id: demo-it-excursion
+  kind: excursion
+  stage: try
+  scope: local
+  region: kyzylorda
+  geography: {reach: place, kato_code: "431010000", lat: 44.8528, lon: 65.5092, coordinate_source: GeoNames}
+  is_demo: true
+  title: {ru: "[ТЕСТ] Экскурсия в IT-отдел организации", kk: "[ТЕСТ] Ұйымның IT бөліміне экскурсия"}
+  summary: {ru: "Тестовая запись для демо: показывает путь от заявки до ответа организатора. Настоящей организации за ней нет.", kk: "Демоға арналған сынақ жазба: өтінімнен ұйымның жауабына дейінгі жолды көрсетеді. Оның артында нақты ұйым жоқ."}
+  locality: {ru: "Кызылорда [ТЕСТ]", kk: "Қызылорда [ТЕСТ]"}
+  what_you_do: {ru: "[ТЕСТ] Посмотреть, как работают программисты и сисадмины, задать вопросы.", kk: "[ТЕСТ] Бағдарламашылар мен жүйе әкімшілерінің жұмысын көру, сұрақ қою."}
+  cost: {kind: free}
+  skills: [communication, coding]
+  org: {id: demo-org, name: "[ТЕСТ] Демо-организация для жюри", type: enterprise}
+  interests: [tech]
+  grades: [7, 8, 9, 10, 11]
+  languages: [ru, kk]
+  minor_safe: true
+  group_only: true
+  on_request: false
+  slots:
+    - {id: d1, start: "2026-12-19T15:00:00+05:00", end: "2026-12-19T16:00:00+05:00", capacity: 30, where: "[ТЕСТ] адрес не настоящий"}
+    - {id: d2, start: "2027-01-15T15:00:00+05:00", end: "2027-01-15T16:00:00+05:00", capacity: 30, where: "[ТЕСТ] адрес не настоящий"}
+  evidence:
+    level: confirmed
+    source_url: "https://example.com/demo"
+    source_note: "Тестовая запись для демонстрации. Не настоящая организация."
+    verified_at: "2026-12-13"
+    verified_by: T1
+    confirmed_on: "2026-12-13"
+    confirmed_by: T1
+  expires_at: "2027-01-15T16:00:00+05:00"
+
+- id: demo-clinic-day
+  kind: job_shadow
+  stage: try
+  scope: local
+  region: kyzylorda
+  geography: {reach: region}
+  is_demo: true
+  title: {ru: "[ТЕСТ] День в поликлинике", kk: "[ТЕСТ] Емханадағы бір күн"}
+  summary: {ru: "Тестовая запись для демо: время назначает организатор после заявки.", kk: "Демоға арналған сынақ жазба: уақытты өтінімнен кейін ұйымдастырушы белгілейді."}
+  locality: {ru: "Кызылорда [ТЕСТ]", kk: "Қызылорда [ТЕСТ]"}
+  what_you_do: {ru: "[ТЕСТ] Посмотреть работу регистратуры и лаборатории вместе с группой.", kk: "[ТЕСТ] Топпен бірге тіркеу бөлімі мен зертхана жұмысын көру."}
+  cost: {kind: free}
+  skills: [communication]
+  org: {id: demo-org, name: "[ТЕСТ] Демо-организация для жюри", type: enterprise}
+  interests: [medicine]
+  grades: [9, 10, 11]
+  languages: [ru, kk]
+  minor_safe: true
+  group_only: true
+  on_request: true
+  slots: []
+  evidence:
+    level: confirmed
+    source_url: "https://example.com/demo"
+    source_note: "Тестовая запись для демонстрации. Не настоящая организация."
+    verified_at: "2026-12-13"
+    verified_by: T1
+    confirmed_on: "2026-12-13"
+    confirmed_by: T1
+  expires_at: "2027-01-31T18:00:00+05:00"
