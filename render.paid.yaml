@@ -1,0 +1,35 @@
+# БОЕВОЙ вариант (файл render.paid.yaml; чтобы использовать, переименуйте в render.yaml) для Render.com (Docker). Платный тариф: бесплатный засыпает, а диска у него нет.
+# Цену тарифа и диска смотрите на странице Render перед подтверждением: покупку делает владелец аккаунта, не скрипт.
+# 1) Репозиторий на GitHub. 2) Render → New → Blueprint → выбрать репозиторий (файл render.yaml).
+# 3) В Environment задать ADMIN_KEY (длинная случайная строка). ANTHROPIC_API_KEY необязателен.
+# DEMO_MODE здесь не включён: в каталоге только то, что команда проверила сама. Тестовые записи только в бесплатном render.yaml.
+# Не проверялось на реальном аккаунте: нужен доступ владельца.
+services:
+  - type: web
+    name: first-step
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: first-step-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_FILE
+        value: /data/app.db
+      - key: ORGS_FILE
+        value: /data/orgs.json
+      - key: BACKUP_DIR
+        value: /data/backups
+      - key: AUTO_SYNC
+        value: "1"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ADMIN_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: LIVE_USER_AGENT
+        value: "FirstStep/0.4 (JUZ40 school career project; team SithOrder)"

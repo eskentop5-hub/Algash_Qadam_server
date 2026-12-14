@@ -1,0 +1,53 @@
+{
+  "name": "first-step",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Алғашқы қадам / Первый шаг — проверенные местные возможности для школьников и реальная заявка организатору",
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "catalog": "tsx scripts/build-catalog.ts",
+    "build": "npm run catalog && tsx scripts/build-data.ts && vite build && tsx scripts/postbuild.ts",
+    "start": "tsx server/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "size": "tsx scripts/check-size.ts",
+    "token": "tsx scripts/gen-token.ts",
+    "metrics": "tsx scripts/metrics.ts",
+    "check:i18n": "tsx scripts/check-i18n.ts",
+    "verify": "npm run typecheck && npm test && npm run check:i18n && npm run build && npm run size && npm run check:dist",
+    "e2e": "tsx tests/e2e/run.ts && tsx tests/e2e/empty.ts && tsx tests/e2e/landing.ts && tsx tests/e2e/flow.ts",
+    "reports": "tsx scripts/reports.ts",
+    "check:dist": "tsx scripts/check-dist.ts",
+    "sync": "tsx scripts/sync.ts",
+    "review": "tsx scripts/review.ts",
+    "stats": "tsx scripts/build-data.ts --check",
+    "build:demo": "tsx scripts/build-demo.ts",
+    "start:demo": "tsx scripts/start-demo.ts",
+    "sus": "tsx scripts/sus.ts",
+    "e2e:demo": "npm run build:demo && tsx tests/e2e/demo.ts"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@hono/node-server": "^2.1.11",
+    "hono": "^5.0.1",
+    "leaflet": "^1.9.4",
+    "preact": "^11.3.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "@types/leaflet": "^1.9.23"
+  }
+}

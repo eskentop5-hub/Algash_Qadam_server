@@ -1,0 +1,12 @@
+{
+  "id": "kyzylorda",
+  "name": {
+    "ru": "Кызылорда",
+    "kk": "Қызылорда"
+  },
+  "defaultLang": "kk",
+  "utcOffset": "+05:00",
+  "_comment": "Пилотное место командой не подтверждено (confirmed: false). Меняйте вместе с README, раздел 2. Должно быть вне Астаны, Алматы и Шымкента.",
+  "defaultGrade": 11,
+  "confirmed": false
+}

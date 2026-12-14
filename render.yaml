@@ -1,0 +1,25 @@
+# ДЕМО для жюри на бесплатном тарифе. Это НЕ боевой сервис: сервер засыпает (первое открытие до минуты),
+# диска нет, база стирается при перезапуске. В каталоге записи [ТЕСТ] и тестовая организация demo-org.
+# Это файл render.yaml по умолчанию: Render → New → Blueprint → репозиторий. Боевой платный вариант: render.paid.yaml
+# (переименуйте его в render.yaml). Сервис назван first-step в обоих файлах, чтобы адрес не менялся при переходе на платный план.
+services:
+  - type: web
+    name: first-step
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AUTO_SYNC
+        value: "0"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DEMO_MODE
+        value: "1"
+      - key: DEMO_ORG_TOKEN
+        value: "demo-jury-juz40-test-org-2026"
+      - key: ADMIN_KEY
+        sync: false
+      - key: LIVE_USER_AGENT
+        value: "FirstStep/0.4 (JUZ40 school career project; team SithOrder)"

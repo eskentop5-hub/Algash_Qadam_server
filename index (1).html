@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF8F2">
+  <meta name="description" content="Алғашқы қадам / Первый шаг: официальные цифры о зарплатах и переездах, анализ твоих достижений и организации рядом с домом на карте">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <title>Алғашқы қадам · Первый шаг</title>
+</head>
+<body class="landing">
+  <a class="skip" href="#main" data-t="skip">К содержимому</a>
+  <header class="top">
+    <nav class="wrap nav" aria-label="main">
+      <a class="logo" href="/">Алғашқы қадам</a>
+      <div class="nav-r">
+        <div class="seg" role="group" aria-label="Язык / Тіл">
+          <button type="button" data-lang="kk" lang="kk">Қаз</button>
+          <button type="button" data-lang="ru" lang="ru">Рус</button>
+        </div>
+        <a class="nav-link" href="/app#/place" data-t="nav.app">Начать</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1" class="deck">
+    <section class="slide s-hero" id="s1" aria-labelledby="h1">
+      <div class="wrap">
+        <p class="kicker" data-t="s1.kicker">Для учеников 7–11 классов вне Астаны, Алматы и Шымкента</p>
+        <h1 id="h1" data-t="s1.h">Сначала факты. Потом твой первый шаг.</h1>
+        <p class="lead" data-t="s1.lead">Официальные цифры о зарплатах и переездах, анализ твоих достижений и организации рядом с твоим домом на карте.</p>
+        <p class="cta">
+          <a class="btn btn-primary btn-lg btn-block-sm" href="/app#/place" data-t="cta.start">Выбрать населённый пункт</a>
+          <a class="btn btn-lg btn-ghost btn-block-sm" href="#s2" data-t="cta.facts">Смотреть цифры ↓</a>
+        </p>
+        <p class="fine" data-t="s1.fine">Без регистрации. Не просим имя, телефон, ИИН и школу.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="s2" aria-labelledby="h2">
+      <div class="wrap">
+        <p class="slide-n">01</p>
+        <h2 id="h2" class="big"><span id="juz">57,4%</span></h2>
+        <p class="claim" data-t="s2.claim">одиннадцатиклассников в опросе JUZ40 не планируют возвращаться в родной город после учёбы.</p>
+        <p class="src" data-t="s2.src">Источник: опрос JUZ40, приведён в тексте кейса хакатона. Это ответы участников конкретного опроса, а не всех школьников страны.</p>
+      </div>
+    </section>
+
+    <section class="slide alt" id="s3" aria-labelledby="h3">
+      <div class="wrap">
+        <p class="slide-n">02</p>
+        <h2 id="h3" data-t="s3.h">Зарплата зависит от региона почти вдвое</h2>
+        <p class="claim" id="s3-claim"></p>
+        <div id="s3-bars" class="bars deck-bars" aria-hidden="true"></div>
+        <ul id="s3-list" class="sr"></ul>
+        <p class="src" id="s3-src"></p>
+      </div>
+    </section>
+
+    <section class="slide" id="s4" aria-labelledby="h4">
+      <div class="wrap">
+        <p class="slide-n">03</p>
+        <h2 id="h4" data-t="s4.h">Люди уезжают в большие города</h2>
+        <div id="s4-body" class="mig"></div>
+        <p class="src" id="s4-src"></p>
+      </div>
+    </section>
+
+    <section class="slide alt" id="s5" aria-labelledby="h5">
+      <div class="wrap">
+        <p class="slide-n">04</p>
+        <h2 id="h5" class="big"><span id="median">—</span></h2>
+        <p class="claim" data-t="s5.claim">медианная зарплата в Казахстане: половина работников получает меньше. Средняя выше, потому что её тянут вверх большие зарплаты.</p>
+        <div id="s5-bars" class="bars deck-bars" aria-hidden="true"></div>
+        <ul id="s5-list" class="sr"></ul>
+        <p class="src" id="s5-src"></p>
+      </div>
+    </section>
+
+    <section class="slide s-final" id="s6" aria-labelledby="h6">
+      <div class="wrap">
+        <p class="slide-n">05</p>
+        <h2 id="h6" data-t="s6.h">Что будет дальше</h2>
+        <ol class="line">
+          <li><span class="dot" aria-hidden="true">1</span><div><h3 data-t="s6.1h">Место</h3><p data-t="s6.1">Любой город или село, кроме трёх крупных городов.</p></div></li>
+          <li><span class="dot" aria-hidden="true">2</span><div><h3 data-t="s6.2h">Достижения</h3><p data-t="s6.2">ЕНТ, IELTS, SAT, олимпиады, дипломы. Файлы остаются на телефоне.</p></div></li>
+          <li><span class="dot" aria-hidden="true">3</span><div><h3 data-t="s6.3h">Анализ</h3><p data-t="s6.3">ИИ или прозрачные правила подбирают направления по твоим данным. Это не чат.</p></div></li>
+          <li><span class="dot" aria-hidden="true">4</span><div><h3 data-t="s6.4h">Карта и сравнение</h3><p data-t="s6.4">Организации рядом с домом, зарплаты в сравнении с Астаной и сценарий на 10 лет.</p></div></li>
+        </ol>
+        <p class="cta"><a class="btn btn-primary btn-lg btn-block-sm" href="/app#/place" data-t="cta.start">Выбрать населённый пункт</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p data-t="foot.1">Цифры: Бюро национальной статистики АСПиР РК. Карта и организации: © участники OpenStreetMap. Населённые пункты: GeoNames. Проект хакатона JUZ40.</p>
+      <p data-t="foot.2">Мы не просим имя, телефон, ИИН, школу и пароли. IP-адрес не записываем в свою базу; сервер держит его недолго в памяти, чтобы ограничить частые запросы.</p>
+      <p><a href="/app#/how" data-t="foot.how">Как работает анализ</a> · <span data-t="foot.contact">Команда SithOrder · JUZ40 YOUTHERA HACKATHON 2026</span></p>
+    </div>
+  </footer>
+  <noscript><p class="wrap">Для работы нужен JavaScript. <a href="/app">/app</a></p></noscript>
+  <script type="module" src="/src/landing/landing.ts"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+node_modules
+dist
+*.db
+*.db-wal
+*.db-shm
+.env
+data/private/*
+!data/private/.gitkeep
+public/catalog.json
+data/sync/log.jsonl
+public/stats.json
+public/places.json
+# Local handoff bundle, not part of source repository
+first-step-juz40-handoff.zip
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.keystore
+*.jks
